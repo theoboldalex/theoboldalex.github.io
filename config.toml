@@ -29,7 +29,12 @@ enableGitInfo = true
     name = "Archives"
     url = "/archives/"
     pre = "fa-archive"
-    weight = 2
+    weight = 4
+  [[menus.main]]
+    name = "Tags"
+    url = "/tags/"
+    pre = "fa-tags"
+    weight = 3
 
 [markup]
   [markup.highlight]
@@ -48,7 +53,7 @@ enableGitInfo = true
   tagline = "Software Engineer, Text Editor Evangelist, Enjoying the process."
   avatar = "images/site.png"
   toc = true
-  mainSections = ["posts"]
+  mainSections = ["post"] # matched against page type, which the cascade above sets to "post"
 
   [params.analytics.google]
     id = "G-7T6G6N188P"

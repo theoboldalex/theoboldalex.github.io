@@ -4,7 +4,7 @@ layout: page
 menu:
   main:
     name: About
-    weight: 3
+    weight: 2
     pre: fa-info-circle
 draft: true
 ---
