@@ -33,7 +33,7 @@ $palettes: (
     'dark': ('bg': #1f1f28, 'surface': #2a2a37, 'raised': #363646, 'line': #54546d, 'text': #dcd7ba, 'heading': #dcd7ba, 'muted': #c8c093, 'accent': #7e9cd8, 'node': #7aa89f, 'grad-a': #2a2a37, 'grad-b': #16161d, 'icon': #727169),
   ),
   'mellow': (
-    'light': ('bg': #f7f7f7, 'surface': #f4f4f4, 'raised': #e6e6e7, 'line': #d3d3d4, 'text': #4d4b65, 'heading': #4d4b65, 'muted': #67676a, 'accent': #174c97, 'node': #bf386e, 'grad-a': #f7f7f7, 'grad-b': #e6e6e7, 'icon': #7b7b7e),
+    'light': ('bg': #f7f7f7, 'surface': #f4f4f4, 'raised': #e6e6e7, 'line': #d3d3d4, 'text': #3f3f44, 'heading': #3f3f44, 'muted': #67676a, 'accent': #174c97, 'node': #bf386e, 'grad-a': #f7f7f7, 'grad-b': #e6e6e7, 'icon': #7b7b7e),
     'dark': ('bg': #161617, 'surface': #27272a, 'raised': #353539, 'line': #3e3e43, 'text': #c9c7cd, 'heading': #cac9dd, 'muted': #9998a8, 'accent': #aca1cf, 'node': #ea83a5, 'grad-a': #27272a, 'grad-b': #131314, 'icon': #757581),
   ),
 );
@@ -51,8 +51,8 @@ $palettes: (
   --blockquote-border-color: #{$line}; --blockquote-text-color: #{$muted};
   --link-color: #{$accent}; --link-underline-color: #{$line};
   --button-bg: #{if($light, $bg, $surface)}; --btn-border-color: #{$raised}; --card-header-bg: #{$surface};
-  // name in the sidebar: muted in dark mode so it doesn't outshine the page (contrast checked as 'muted')
-  --site-title-color: #{if($light, $heading, $muted)}; --site-subtitle-color: #{$muted};
+  // name in the sidebar: muted so it stays subtle (contrast checked as 'muted')
+  --site-title-color: #{$muted}; --site-subtitle-color: #{$muted};
   --sidebar-bg: radial-gradient(circle, #{map.get($r, 'grad-a')} 0%, #{map.get($r, 'grad-b')} 100%);
   --sidebar-border-color: #{$raised}; --sidebar-muted-color: #{$muted};
   --sidebar-active-color: #{$heading}; --sidebar-hover-bg: #{$raised};
@@ -100,3 +100,5 @@ html {
 .post-navigation .btn:hover:not(.disabled)::before { color: var(--heading-color); }
 // the theme also forces a blue hover border with !important; same selector, later, wins
 .btn.btn-outline-primary:not(.disabled):hover { border-color: var(--tag-border) !important; }
+// The theme colours the Older/Newer post titles with the link (accent) colour; use body text instead.
+.post-navigation .btn:not(:hover) { color: var(--text-color); }
