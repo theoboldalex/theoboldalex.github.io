@@ -1,6 +1,6 @@
 baseURL = '/'
 languageCode = 'en-us'
-title = 'Alex Theobold'
+title = 'alex theobold'
 enableGitInfo = true
 
 [pagination]
