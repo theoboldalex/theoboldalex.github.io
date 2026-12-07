@@ -1,0 +1,18 @@
+{{ define "main" }}
+<h1 class="page-title">Posts</h1>
+{{ $pager := .Paginate (where site.RegularPages "Section" "posts") }}
+{{ range $pager.Pages }}
+<article class="entry">
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p>{{ .Summary | plainify | truncate 220 }}</p>
+  {{ partial "meta.html" . }}
+</article>
+{{ end }}
+{{ if gt $pager.TotalPages 1 }}
+<nav class="pager">
+  {{ with $pager.Prev }}<a href="{{ .URL }}">← Newer</a>{{ end }}
+  <span>Page {{ $pager.PageNumber }} of {{ $pager.TotalPages }}</span>
+  {{ with $pager.Next }}<a href="{{ .URL }}">Older →</a>{{ end }}
+</nav>
+{{ end }}
+{{ end }}

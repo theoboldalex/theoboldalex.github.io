@@ -1,32 +1,26 @@
 baseURL = '/'
 languageCode = 'en-us'
 title = 'Alex Theobold'
-theme = 'cactus'
-GoogleAnalytics = false
+theme = 'nordic'
+
+[pagination]
+  pagerSize = 10
 
 [markup]
   [markup.highlight]
-    style = 'vulcan'
+    style = 'nord'
 
 [params]
   author = "Alex Theobold"
-  info = "Programmer"
-  description = "Confessions of a Programmer"
-  keywords = "blog,developer,personal"
+  description = "Software Engineer, Text Editor Evangelist, Enjoying the process."
   since = 2022
-  copywrite = "Alex Theobold"
   logo = "images/site.png"
-
-  colortheme = "light"
-  mainSectionTitle = "Musings"
-  showallpostsonhomepage = true
-
-  customCSS = ["css/custom.css"]
+  googleAnalytics = "G-7T6G6N188P"
 
 # Social links
 [[params.social]]
-  name = "Github"
+  name = "GitHub"
   link = "https://github.com/theoboldalex/"
 [[params.social]]
-  name = "linkedin"
+  name = "LinkedIn"
   link = "https://linkedin.com/in/theoboldalex/"

@@ -1,0 +1,16 @@
+{{ define "main" }}
+<h1 class="page-title">{{ if eq .Section "posts" }}Archives{{ else }}{{ .Title }}{{ end }}</h1>
+<div class="timeline">
+  {{ range .Pages.GroupByDate "2006" }}
+  <h2 class="year">{{ .Key }}</h2>
+  <ul class="archive">
+    {{ range .Pages }}
+    <li>
+      <time datetime="{{ .Date.Format "2006-01-02" }}"><span class="day">{{ .Date.Format "02" }}</span><span class="month">{{ .Date.Format "Jan" }}</span></time>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</div>
+{{ end }}
