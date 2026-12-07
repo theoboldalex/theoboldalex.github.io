@@ -1,0 +1,21 @@
+// Social icons at the bottom of the sidebar in the style of the older Chirpy
+// (ianyepan.github.io): centred, slightly larger, plain icons without circular buttons.
+// Selectors match the theme's so these load later at equal specificity and win.
+#sidebar .sidebar-bottom {
+  justify-content: center;
+  padding-left: 1rem;
+  padding-right: 1rem;
+
+  a, #mode-toggle {
+    width: 2.4rem;
+    font-size: 1.1rem;
+    background-color: transparent;
+    &:hover { background-color: transparent; }
+    &:not(:focus-visible) { box-shadow: none; }
+  }
+
+  // The theme's dot between the mode toggle and the social links; the toggle then needs
+  // the links' gap so all four icons are evenly spaced.
+  .icon-border { display: none; }
+  a:not(:last-child), #mode-toggle { margin-right: 0.8rem; }
+}

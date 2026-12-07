@@ -1,0 +1,18 @@
+// Home page posts as a flat list with dividers instead of shadowed cards.
+// Scoped to #post-list so the "Further Reading" cards on post pages keep the theme's look.
+#post-list {
+  .card-wrapper:not(:last-child) { margin-bottom: 0; }
+
+  .post-preview {
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    border-bottom: 1px solid var(--sidebar-border-color);
+    &::before { display: none; } // theme's hover overlay
+  }
+  .card-wrapper:last-child .post-preview { border-bottom: 0; }
+
+  .card .card-body { padding: 1.5rem 0 1rem; }
+  .card .card-body .card-title { font-size: 1.4rem; }
+  .post-preview:hover .card-title { color: var(--link-color) !important; }
+}

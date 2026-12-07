@@ -12,7 +12,9 @@ $dark-muted: #b0b8c6;   // nord4 dimmed; keeps 5:1+ on nord0 and nord1
   --link-color: #{$light-accent}; --link-underline-color: #{$n4};
   --button-bg: #{$n6}; --btn-border-color: #{$n4};
   --site-title-color: #{$n0}; --site-subtitle-color: #{$n3};
-  --sidebar-bg: #{$n5}; --sidebar-border-color: #{$n4}; --sidebar-muted-color: #{$n3};
+  // edge #ccd3e0 keeps sidebar muted text at 4.9:1
+  --sidebar-bg: radial-gradient(circle, #{$n6} 0%, #ccd3e0 100%);
+  --sidebar-border-color: #{$n4}; --sidebar-muted-color: #{$n3};
   --sidebar-active-color: #{$n0}; --sidebar-hover-bg: #{$n4};
   --sidebar-btn-bg: #{$n6}; --sidebar-btn-color: #{$n3}; --avatar-border-color: #{$n6};
   --topbar-bg: rgba(236, 239, 244, 0.7); --topbar-text-color: #{$n1}; --search-border-color: #{$n4};
@@ -35,9 +37,12 @@ $dark-muted: #b0b8c6;   // nord4 dimmed; keeps 5:1+ on nord0 and nord1
   --link-color: #{$n8}; --link-underline-color: #{$n3};
   --button-bg: #{$n1}; --btn-border-color: #{$n2}; --card-header-bg: #{$n1};
   --site-title-color: #{$n6}; --site-subtitle-color: #{$dark-muted};
-  --sidebar-bg: #{$n1}; --sidebar-border-color: #{$n2}; --sidebar-muted-color: #{$dark-muted};
+  // centre #3e4556 keeps sidebar muted text at 4.8:1; brighter (e.g. nord2) drops below 4.5:1
+  --sidebar-bg: radial-gradient(circle, #3e4556 0%, #1c2028 100%);
+  --sidebar-border-color: #{$n2}; --sidebar-muted-color: #{$dark-muted};
   --sidebar-active-color: #{$n6}; --sidebar-hover-bg: #{$n2};
-  --sidebar-btn-bg: #{$n2}; --sidebar-btn-color: #{$n4}; --avatar-border-color: #{$n3};
+  // muted sidebar icons: 4.0:1 on the gradient's edge (#21262f measured), above the 3:1 icon minimum
+  --sidebar-btn-bg: #{$n2}; --sidebar-btn-color: #7b8496; --avatar-border-color: #{$n3};
   --topbar-bg: rgba(46, 52, 64, 0.7); --topbar-text-color: #{$n4}; --search-border-color: #{$n2};
   --post-list-text-color: #{$n4}; --btn-paginator-hover-color: #{$n2};
   --toc-highlight: #{$n8}; --card-bg: #{$n1}; --card-hovor-bg: #{$n2};
@@ -61,3 +66,7 @@ html {
     &[data-mode='light'] { @include light; }
   }
 }
+
+// The theme fades nav items to 90%, which drops their text below WCAG AA (4.5:1)
+// over the sidebar gradient; at full opacity every stop is 4.8:1 or better.
+#sidebar ul li.nav-item { opacity: 1; }
