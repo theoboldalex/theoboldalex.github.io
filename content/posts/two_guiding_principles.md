@@ -7,6 +7,7 @@ draft: true
 
 
 ## Simplicity
+The simplest solution is not always the easiest or fastest solution to implement. This is an important distinction.
 
 Simplicity. This is an oft overused term in software but is seldom understood in the way that Rich Hickey so eloquently explains in 
 [Simple Made Easy](https://www.youtube.com/watch?v=LKtk3HCgTa8). Not to complect matters, but my understanding of what most people mean 
