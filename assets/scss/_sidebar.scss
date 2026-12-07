@@ -19,3 +19,6 @@
   .icon-border { display: none; }
   a:not(:last-child), #mode-toggle { margin-right: 0.8rem; }
 }
+
+// The theme sets the site name in weight 900; bold is enough for a title and less shouty.
+#sidebar .site-title { font-weight: 700; }

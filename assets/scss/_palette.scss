@@ -51,7 +51,8 @@ $palettes: (
   --blockquote-border-color: #{$line}; --blockquote-text-color: #{$muted};
   --link-color: #{$accent}; --link-underline-color: #{$line};
   --button-bg: #{if($light, $bg, $surface)}; --btn-border-color: #{$raised}; --card-header-bg: #{$surface};
-  --site-title-color: #{$heading}; --site-subtitle-color: #{$muted};
+  // name in the sidebar: muted in dark mode so it doesn't outshine the page (contrast checked as 'muted')
+  --site-title-color: #{if($light, $heading, $muted)}; --site-subtitle-color: #{$muted};
   --sidebar-bg: radial-gradient(circle, #{map.get($r, 'grad-a')} 0%, #{map.get($r, 'grad-b')} 100%);
   --sidebar-border-color: #{$raised}; --sidebar-muted-color: #{$muted};
   --sidebar-active-color: #{$heading}; --sidebar-hover-bg: #{$raised};
@@ -84,3 +85,18 @@ html {
 
 // The theme fades nav items to 90%, which drops their text below WCAG AA over the gradient.
 #sidebar ul li.nav-item { opacity: 1; }
+
+// Bootstrap's outline buttons (post Older/Newer links, tag chips) fill with Bootstrap's own
+// bright blue on hover. Use the palette's soft hover surface and heading text instead
+// (heading on raised passes 4.5:1 in every palette; muted does not, so the label uses heading too).
+.btn-outline-primary {
+  --bs-btn-hover-bg: var(--sidebar-hover-bg);
+  --bs-btn-hover-border-color: var(--tag-border);
+  --bs-btn-hover-color: var(--heading-color);
+  --bs-btn-active-bg: var(--sidebar-hover-bg);
+  --bs-btn-active-border-color: var(--tag-border);
+  --bs-btn-active-color: var(--heading-color);
+}
+.post-navigation .btn:hover:not(.disabled)::before { color: var(--heading-color); }
+// the theme also forces a blue hover border with !important; same selector, later, wins
+.btn.btn-outline-primary:not(.disabled):hover { border-color: var(--tag-border) !important; }
