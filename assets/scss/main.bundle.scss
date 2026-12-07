@@ -1,8 +1,15 @@
 // Overrides the theme's main.bundle.scss (its whole content is the bootstrap + main lines).
-// Setting the variables on first load makes every theme file that @uses them see 350px.
-@use 'abstracts/variables' with ($sidebar-width: 350px, $sidebar-width-large: 350px);
+// Setting the variables on first load makes every theme file that @uses them see these values.
+@use 'fonts';
+@use 'abstracts/variables' with (
+  $sidebar-width: 350px,
+  $sidebar-width-large: 350px,
+  $font-family-base: fonts.$sans,
+  $font-family-heading: fonts.$sans
+);
 @use 'bootstrap/bootstrap';
 @use 'main';
 @use 'palette';
 @use 'post-list';
 @use 'sidebar';
+@use 'font-rules';
