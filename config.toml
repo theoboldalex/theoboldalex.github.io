@@ -49,8 +49,8 @@ enableGitInfo = true
 
 [params]
   author = "Alex Theobold"
-  description = "Software Engineer, Text Editor Evangelist, Enjoying the process."
-  tagline = "Software Engineer, Text Editor Evangelist, Enjoying the process."
+  description = "Software Engineer, Text Editor Evangelist, Autodidact, Documenting the process."
+  tagline = "Software Engineer, Text Editor Evangelist, Autodidact, Documenting the process."
   avatar = "images/site.png"
   toc = true
   mainSections = ["post"] # matched against page type, which the cascade above sets to "post"

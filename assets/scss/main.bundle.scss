@@ -3,6 +3,6 @@
 @use 'abstracts/variables' with ($sidebar-width: 350px, $sidebar-width-large: 350px);
 @use 'bootstrap/bootstrap';
 @use 'main';
-@use 'nord';
+@use 'palette';
 @use 'post-list';
 @use 'sidebar';

@@ -1,0 +1,86 @@
+// Colour palette over the theme's colour variables, for light and dark modes.
+// Each palette names a few roles; the mixin below maps them onto the theme's variables.
+// Switch palettes by changing $active. Every palette passes WCAG AA: text 4.5:1 on
+// bg/surface/sidebar gradient, icons 3:1 on the gradient's edge (where they sit).
+@use 'sass:map';
+@use 'sass:color';
+
+$active: 'mellow';
+
+$palettes: (
+  'nord': (
+    'light': ('bg': #eceff4, 'surface': #e5e9f0, 'raised': #d8dee9, 'line': #d8dee9, 'text': #2e3440, 'heading': #2e3440, 'muted': #4c566a, 'accent': #42618a, 'node': #81a1c1, 'grad-a': #eceff4, 'grad-b': #ccd3e0, 'icon': #4c566a),
+    'dark': ('bg': #2e3440, 'surface': #3b4252, 'raised': #434c5e, 'line': #4c566a, 'text': #d8dee9, 'heading': #eceff4, 'muted': #b0b8c6, 'accent': #88c0d0, 'node': #81a1c1, 'grad-a': #3e4556, 'grad-b': #1c2028, 'icon': #7b8496),
+  ),
+  'catppuccin': (
+    'light': ('bg': #eff1f5, 'surface': #e6e9ef, 'raised': #ccd0da, 'line': #bcc0cc, 'text': #4c4f69, 'heading': #4c4f69, 'muted': #5f6275, 'accent': #1c5ee1, 'node': #7287fd, 'grad-a': #eff1f5, 'grad-b': #dce0e8, 'icon': #6c6f85),
+    'dark': ('bg': #1e1e2e, 'surface': #313244, 'raised': #45475a, 'line': #585b70, 'text': #cdd6f4, 'heading': #cdd6f4, 'muted': #a6adc8, 'accent': #89b4fa, 'node': #b4befe, 'grad-a': #313244, 'grad-b': #11111b, 'icon': #7f849c),
+  ),
+  'rose-pine': (
+    'light': ('bg': #faf4ed, 'surface': #fffaf3, 'raised': #f2e9e1, 'line': #dfdad9, 'text': #575279, 'heading': #575279, 'muted': #6a6781, 'accent': #286983, 'node': #907aa9, 'grad-a': #fffaf3, 'grad-b': #f2e9e1, 'icon': #797593),
+    'dark': ('bg': #191724, 'surface': #1f1d2e, 'raised': #26233a, 'line': #403d52, 'text': #e0def4, 'heading': #e0def4, 'muted': #908caa, 'accent': #9ccfd8, 'node': #c4a7e7, 'grad-a': #26233a, 'grad-b': #191724, 'icon': #6e6a86),
+  ),
+  'everforest': (
+    'light': ('bg': #fdf6e3, 'surface': #f4f0d9, 'raised': #e6e2cc, 'line': #e0dcc7, 'text': #5c6a72, 'heading': #58666d, 'muted': #5b655a, 'accent': #2d739a, 'node': #35a77c, 'grad-a': #fdf6e3, 'grad-b': #e6e2cc, 'icon': #758274),
+    'dark': ('bg': #2d353b, 'surface': #343f44, 'raised': #3d484d, 'line': #475258, 'text': #d3c6aa, 'heading': #d3c6aa, 'muted': #adb7af, 'accent': #7fbbb3, 'node': #83c092, 'grad-a': #3d484d, 'grad-b': #232a2e, 'icon': #859289),
+  ),
+  'gruvbox': (
+    'light': ('bg': #fbf1c7, 'surface': #f2e5bc, 'raised': #ebdbb2, 'line': #d5c4a1, 'text': #3c3836, 'heading': #3c3836, 'muted': #665c54, 'accent': #076678, 'node': #427b58, 'grad-a': #fbf1c7, 'grad-b': #ebdbb2, 'icon': #7c6f64),
+    'dark': ('bg': #282828, 'surface': #32302f, 'raised': #3c3836, 'line': #504945, 'text': #ebdbb2, 'heading': #fbf1c7, 'muted': #afa18e, 'accent': #83a598, 'node': #8ec07c, 'grad-a': #3c3836, 'grad-b': #1d2021, 'icon': #928374),
+  ),
+  'kanagawa': (
+    'light': ('bg': #f2ecbc, 'surface': #e5ddb0, 'raised': #e7dba0, 'line': #d5cea3, 'text': #545464, 'heading': #43436c, 'muted': #5f5c51, 'accent': #47618f, 'node': #597b75, 'grad-a': #f2ecbc, 'grad-b': #dcd5ac, 'icon': #716e61),
+    'dark': ('bg': #1f1f28, 'surface': #2a2a37, 'raised': #363646, 'line': #54546d, 'text': #dcd7ba, 'heading': #dcd7ba, 'muted': #c8c093, 'accent': #7e9cd8, 'node': #7aa89f, 'grad-a': #2a2a37, 'grad-b': #16161d, 'icon': #727169),
+  ),
+  'mellow': (
+    'light': ('bg': #f7f7f7, 'surface': #f4f4f4, 'raised': #e6e6e7, 'line': #d3d3d4, 'text': #4d4b65, 'heading': #4d4b65, 'muted': #67676a, 'accent': #174c97, 'node': #bf386e, 'grad-a': #f7f7f7, 'grad-b': #e6e6e7, 'icon': #7b7b7e),
+    'dark': ('bg': #161617, 'surface': #27272a, 'raised': #353539, 'line': #3e3e43, 'text': #c9c7cd, 'heading': #cac9dd, 'muted': #9998a8, 'accent': #aca1cf, 'node': #ea83a5, 'grad-a': #27272a, 'grad-b': #131314, 'icon': #757581),
+  ),
+);
+
+@mixin vars($mode) {
+  $r: map.get($palettes, $active, $mode);
+  $light: $mode == 'light';
+  $bg: map.get($r, 'bg'); $surface: map.get($r, 'surface'); $raised: map.get($r, 'raised');
+  $line: map.get($r, 'line'); $text: map.get($r, 'text'); $heading: map.get($r, 'heading');
+  $muted: map.get($r, 'muted'); $accent: map.get($r, 'accent'); $node: map.get($r, 'node');
+
+  --main-bg: #{$bg}; --mask-bg: #{$raised}; --main-border-color: #{$surface};
+  --text-color: #{$text}; --text-muted-color: #{$muted}; --text-muted-highlight-color: #{$heading};
+  --heading-color: #{$heading}; --label-color: #{if($light, $muted, $text)};
+  --blockquote-border-color: #{$line}; --blockquote-text-color: #{$muted};
+  --link-color: #{$accent}; --link-underline-color: #{$line};
+  --button-bg: #{if($light, $bg, $surface)}; --btn-border-color: #{$raised}; --card-header-bg: #{$surface};
+  --site-title-color: #{$heading}; --site-subtitle-color: #{$muted};
+  --sidebar-bg: radial-gradient(circle, #{map.get($r, 'grad-a')} 0%, #{map.get($r, 'grad-b')} 100%);
+  --sidebar-border-color: #{$raised}; --sidebar-muted-color: #{$muted};
+  --sidebar-active-color: #{$heading}; --sidebar-hover-bg: #{$raised};
+  --sidebar-btn-bg: #{$raised}; --sidebar-btn-color: #{map.get($r, 'icon')};
+  --avatar-border-color: #{if($light, $bg, $line)};
+  --topbar-bg: #{color.change($bg, $alpha: 0.7)}; --topbar-text-color: #{$text}; --search-border-color: #{$raised};
+  --post-list-text-color: #{if($light, $muted, $text)}; --btn-paginator-hover-color: #{if($light, $surface, $raised)};
+  --toc-highlight: #{$accent}; --card-bg: #{if($light, $bg, $surface)}; --card-hovor-bg: #{if($light, $surface, $raised)};
+  --tag-border: #{$line}; --tag-shadow: #{$surface}; --tag-hover: #{$raised}; --dash-color: #{$line};
+  --tb-odd-bg: #{$surface}; --tb-even-bg: #{$bg}; --tb-border-color: #{$raised};
+  --timeline-color: #{$line}; --timeline-node-bg: #{$node}; --timeline-year-dot-color: #{if($light, $bg, $line)};
+  --highlight-bg-color: #{$surface}; --code-color: #{$text}; --language-border-color: #{$raised};
+  --inline-code-bg: #{if($light, color.change($text, $alpha: 0.07), $surface)};
+  .highlight, .highlight .w { background-color: #{$surface}; }
+  // the theme hardcodes a white gradient on alternate archive rows
+  #archives li:nth-child(odd) { background-image: none; background-color: #{$surface}; }
+}
+
+// Selectors mirror the theme's base/_base.scss so these load later at equal specificity and win.
+html {
+  @media (prefers-color-scheme: light) {
+    &:not([data-mode]), &[data-mode='light'] { @include vars('light'); }
+    &[data-mode='dark'] { @include vars('dark'); }
+  }
+  @media (prefers-color-scheme: dark) {
+    &:not([data-mode]), &[data-mode='dark'] { @include vars('dark'); }
+    &[data-mode='light'] { @include vars('light'); }
+  }
+}
+
+// The theme fades nav items to 90%, which drops their text below WCAG AA over the gradient.
+#sidebar ul li.nav-item { opacity: 1; }
