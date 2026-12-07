@@ -1,0 +1,63 @@
+// Nord palette (https://www.nordtheme.com) over the theme's colour variables.
+// Selectors mirror the theme's base/_base.scss so these load later at equal specificity and win.
+$n0: #2e3440; $n1: #3b4252; $n2: #434c5e; $n3: #4c566a; $n4: #d8dee9;
+$n5: #e5e9f0; $n6: #eceff4; $n8: #88c0d0; $n9: #81a1c1;
+$light-accent: #42618a; // nord10 (#5e81ac) is 3.5:1 on nord6; this darker shade passes WCAG AA
+$dark-muted: #b0b8c6;   // nord4 dimmed; keeps 5:1+ on nord0 and nord1
+
+@mixin light {
+  --main-bg: #{$n6}; --mask-bg: #{$n4}; --main-border-color: #{$n5};
+  --text-color: #{$n0}; --text-muted-color: #{$n3}; --heading-color: #{$n0}; --label-color: #{$n3};
+  --blockquote-border-color: #{$n4}; --blockquote-text-color: #{$n3};
+  --link-color: #{$light-accent}; --link-underline-color: #{$n4};
+  --button-bg: #{$n6}; --btn-border-color: #{$n4};
+  --site-title-color: #{$n0}; --site-subtitle-color: #{$n3};
+  --sidebar-bg: #{$n5}; --sidebar-border-color: #{$n4}; --sidebar-muted-color: #{$n3};
+  --sidebar-active-color: #{$n0}; --sidebar-hover-bg: #{$n4};
+  --sidebar-btn-bg: #{$n6}; --sidebar-btn-color: #{$n3}; --avatar-border-color: #{$n6};
+  --topbar-bg: rgba(236, 239, 244, 0.7); --topbar-text-color: #{$n1}; --search-border-color: #{$n4};
+  --post-list-text-color: #{$n3}; --btn-paginator-hover-color: #{$n5};
+  --toc-highlight: #{$light-accent}; --card-bg: #{$n6}; --card-hovor-bg: #{$n5};
+  --tag-border: #{$n4}; --tag-hover: #{$n4}; --tb-odd-bg: #{$n5}; --tb-border-color: #{$n4};
+  --timeline-color: #{$n4}; --timeline-node-bg: #{$n9}; --timeline-year-dot-color: #{$n6};
+  --highlight-bg-color: #{$n5}; --inline-code-bg: rgba(46, 52, 64, 0.07); --code-color: #{$n0};
+  --language-border-color: #{$n4};
+  .highlight, .highlight .w { background-color: #{$n5}; }
+  // the theme hardcodes a white gradient on alternate archive rows
+  #archives li:nth-child(odd) { background-image: none; background-color: #{$n5}; }
+}
+
+@mixin dark {
+  --main-bg: #{$n0}; --mask-bg: #{$n2}; --main-border-color: #{$n1};
+  --text-color: #{$n4}; --text-muted-color: #{$dark-muted}; --text-muted-highlight-color: #{$n6};
+  --heading-color: #{$n6}; --label-color: #{$n4};
+  --blockquote-border-color: #{$n3}; --blockquote-text-color: #{$dark-muted};
+  --link-color: #{$n8}; --link-underline-color: #{$n3};
+  --button-bg: #{$n1}; --btn-border-color: #{$n2}; --card-header-bg: #{$n1};
+  --site-title-color: #{$n6}; --site-subtitle-color: #{$dark-muted};
+  --sidebar-bg: #{$n1}; --sidebar-border-color: #{$n2}; --sidebar-muted-color: #{$dark-muted};
+  --sidebar-active-color: #{$n6}; --sidebar-hover-bg: #{$n2};
+  --sidebar-btn-bg: #{$n2}; --sidebar-btn-color: #{$n4}; --avatar-border-color: #{$n3};
+  --topbar-bg: rgba(46, 52, 64, 0.7); --topbar-text-color: #{$n4}; --search-border-color: #{$n2};
+  --post-list-text-color: #{$n4}; --btn-paginator-hover-color: #{$n2};
+  --toc-highlight: #{$n8}; --card-bg: #{$n1}; --card-hovor-bg: #{$n2};
+  --tag-border: #{$n3}; --tag-shadow: #{$n1}; --tag-hover: #{$n2}; --dash-color: #{$n3};
+  --tb-odd-bg: #{$n1}; --tb-even-bg: #{$n0}; --tb-border-color: #{$n2};
+  --timeline-color: #{$n3}; --timeline-node-bg: #{$n9}; --timeline-year-dot-color: #{$n3};
+  --highlight-bg-color: #{$n1}; --inline-code-bg: #{$n1}; --code-color: #{$n4};
+  --language-border-color: #{$n2};
+  .highlight, .highlight .w { background-color: #{$n1}; }
+  // the theme hardcodes a white gradient on alternate archive rows
+  #archives li:nth-child(odd) { background-image: none; background-color: #{$n1}; }
+}
+
+html {
+  @media (prefers-color-scheme: light) {
+    &:not([data-mode]), &[data-mode='light'] { @include light; }
+    &[data-mode='dark'] { @include dark; }
+  }
+  @media (prefers-color-scheme: dark) {
+    &:not([data-mode]), &[data-mode='dark'] { @include dark; }
+    &[data-mode='light'] { @include light; }
+  }
+}

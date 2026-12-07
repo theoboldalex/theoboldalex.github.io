@@ -32,7 +32,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.147.2
+      HUGO_VERSION: 0.151.0  # matches the version the theme was tested with locally
       HUGO_ENVIRONMENT: production
       TZ: America/Los_Angeles
     steps:
@@ -47,6 +47,12 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+      - name: Install Go
+        # Hugo needs Go to download the theme, which is a Hugo Module pinned in go.mod
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5

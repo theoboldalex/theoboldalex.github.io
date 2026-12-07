@@ -1,5 +1,11 @@
 ---
 title: "About me"
+layout: page
+menu:
+  main:
+    name: About
+    weight: 3
+    pre: fa-info-circle
 draft: true
 ---
 

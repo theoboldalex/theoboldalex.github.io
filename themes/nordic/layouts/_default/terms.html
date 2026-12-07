@@ -1,4 +1,0 @@
-{{ define "main" }}
-<h1 class="page-title">{{ .Title }}</h1>
-<p class="terms">{{ range .Data.Terms.Alphabetical }}<a class="tag" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <small>{{ .Count }}</small></a>{{ end }}</p>
-{{ end }}
