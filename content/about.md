@@ -6,7 +6,7 @@ menu:
     name: About
     weight: 2
     pre: fa-info-circle
-draft: true
+draft: false
 ---
 
 Hi, I'm Alex 👋. Welcome to my website. I mostly write about programming with the occasional diversion
