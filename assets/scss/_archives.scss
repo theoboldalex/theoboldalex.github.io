@@ -1,0 +1,9 @@
+// The theme places each year's dot inline after the year text, nudged 21.5px right, so its
+// position depends on the font's digit widths (tuned for Lato). Pin it over the timeline
+// instead: the line is 4px wide at left 77px, so its centre is 79px; the .year box sits 2px
+// left of the list (left: 2px, margin-left: -4px); the dot is 12px wide.
+#archives .year::after {
+  position: absolute;
+  left: calc(79px + 2px - 6px);
+  top: 17px; // level with the year text, where the theme's inline dot sat
+}

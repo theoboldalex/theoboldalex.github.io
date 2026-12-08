@@ -1,0 +1,7 @@
+# Overrides individual keys from the theme's i18n/en.yml; every other key still comes from the theme.
+# Empty: drops the "Using the Chirpy theme for Hugo." credit from the footer.
+meta: ""
+# Empty: drops "This post is licensed under CC BY 4.0 by the author." from the end of posts.
+copyright:
+  license:
+    template: ""

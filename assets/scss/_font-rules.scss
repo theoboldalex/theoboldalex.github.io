@@ -1,0 +1,18 @@
+// CSS for the font chosen in _fonts.scss. Loaded last so it wins over the theme.
+@use 'fonts';
+
+// Plain CSS @import: Dart Sass hoists it to the top of the compiled stylesheet.
+@import url('#{fonts.$url}');
+
+// Bootstrap's code, pre, kbd and samp use this variable.
+:root { --bs-font-monospace: #{fonts.$mono}; }
+
+// Places where the theme names Lato/Oswald/sans-serif directly instead of using its variables.
+.pagination, .tag span, #archives .date.day, #notification .toast-body, #topbar-title { font-family: fonts.$sans; }
+kbd { font-family: fonts.$mono; }
+
+// Evens out how large each code font looks next to body text (none for fonts that need no help).
+code, pre, kbd, samp { font-size-adjust: fonts.$mono-adjust; }
+
+// The theme's headings are weight 400 (tuned for its light Lato); these fonts read thin there.
+h1, h2, h3, h4, h5 { font-weight: 500; }

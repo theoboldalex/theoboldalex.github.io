@@ -1,0 +1,33 @@
+// Font choice. Switch by changing $active. Settings only (no CSS), so main.bundle.scss can
+// feed these into the theme's font variables before the theme compiles; the CSS that uses
+// them is in _font-rules.scss.
+@use 'sass:map';
+
+$active: 'atkinson';
+
+$fonts: (
+  'plex': (
+    'sans': ('IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif),
+    'mono': ('IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace),
+    'mono-adjust': none,
+    'url': 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
+  ),
+  'ubuntu': (
+    'sans': ('Ubuntu', system-ui, -apple-system, 'Segoe UI', sans-serif),
+    'mono': ('Ubuntu Mono', ui-monospace, SFMono-Regular, Menlo, monospace),
+    // Ubuntu Mono's lowercase is much shorter than Ubuntu's; scale it to Plex Mono's proportion
+    'mono-adjust': 0.52,
+    'url': 'https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap',
+  ),
+  'atkinson': (
+    'sans': ('Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif),
+    'mono': ('Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace),
+    'mono-adjust': none,
+    'url': 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,500;1,400&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap',
+  ),
+);
+
+$sans: map.get($fonts, $active, 'sans');
+$mono: map.get($fonts, $active, 'mono');
+$url: map.get($fonts, $active, 'url');
+$mono-adjust: map.get($fonts, $active, 'mono-adjust');
